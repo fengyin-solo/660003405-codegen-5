@@ -15,3 +15,11 @@ export interface CognateSet {
 export interface LanguageFamily {
   id: string; name: string; color: string; languages: string[]; era: string
 }
+export interface FlashCard {
+  id: string; root: string; meaning: string
+  languages: Record<string, string>; family: string
+}
+export interface CardRecord {
+  cardId: string; root: string; meaning: string
+  correct: number; wrong: number; lastResult: 'correct' | 'wrong'; lastStudied: number
+}

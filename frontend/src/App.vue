@@ -1,10 +1,21 @@
 <template>
   <div class="min-h-screen bg-slate-900 text-slate-200">
-    <header class="border-b border-slate-700 px-6 py-4">
-      <h1 class="text-2xl font-bold text-cyan-400">语言词源图谱与多语系演化追踪</h1>
-      <p class="text-sm text-slate-500 mt-1">D3.js力导向图 · 印欧语系演化 · 同源词对照 · 500+词根</p>
+    <header class="border-b border-slate-700 px-6 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-cyan-400">语言词源图谱与多语系演化追踪</h1>
+        <p class="text-sm text-slate-500 mt-1">D3.js力导向图 · 印欧语系演化 · 同源词对照 · 500+词根</p>
+      </div>
+      <div class="flex gap-2">
+        <button @click="mode = 'graph'" :class="mode === 'graph' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-slate-200'"
+          class="px-4 py-2 rounded text-sm font-bold border border-slate-600">图谱探索</button>
+        <button @click="mode = 'study'" :class="mode === 'study' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-slate-200'"
+          class="px-4 py-2 rounded text-sm font-bold border border-slate-600">学习任务</button>
+      </div>
     </header>
-    <div class="p-4 space-y-4">
+    <div v-if="mode === 'study'" class="p-4">
+      <StudyMode />
+    </div>
+    <div v-show="mode === 'graph'" class="p-4 space-y-4">
       <div class="grid lg:grid-cols-3 gap-4">
         <div class="lg:col-span-2 bg-slate-800 rounded-lg p-4 border border-slate-700">
           <div class="flex items-center justify-between mb-3">
@@ -88,8 +99,10 @@
 import { ref, onMounted } from 'vue'
 import * as d3 from 'd3'
 import { useEtymologyStore, LANGUAGE_FAMILIES } from './store/etymology'
+import StudyMode from './components/StudyMode.vue'
 
 const store = useEtymologyStore()
+const mode = ref<'graph' | 'study'>('graph')
 const svgRef = ref<SVGSVGElement | null>(null)
 const COLORS: Record<string, string> = { ie: '#3b82f6', st: '#22c55e', aa: '#f59e0b', ural: '#8b5cf6' }
 
